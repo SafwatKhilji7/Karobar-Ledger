@@ -27,7 +27,8 @@ export async function POST(req) {
   try {
     const { text } = await generateText({
       model: 'nvidia/nemotron-3.5-lightning-free',
-      messages: [{ role: 'system', content: SYSTEM }, ...history, { role: 'user', content: message }],
+      instructions: SYSTEM,
+      messages: [...history, { role: 'user', content: message }],
       maxOutputTokens: 500,
       temperature: 0.3,
     });
