@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { generateText } from 'ai';
+import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { getUser } from '@/lib/auth';
 
 const SYSTEM = `You are the help assistant inside "Karobar Ledger", a small shop app for sales, inventory (stock) and udhaar (customer credit).
@@ -25,8 +26,11 @@ export async function POST(req) {
     .slice(-6)
     .map(m => ({ role: m.role, content: m.content.slice(0, 1000) })) : [];
   try {
+    const model = process.env.GEMINI_API_KEY
+      ? createGoogleGenerativeAI({ apiKey: process.env.GEMINI_API_KEY })(process.env.GEMINI_MODEL || 'gemini-flash-latest')
+      : 'nvidia/nemotron-3.5-lightning-free';
     const { text } = await generateText({
-      model: 'nvidia/nemotron-3.5-lightning-free',
+      model,
       instructions: SYSTEM,
       messages: [...history, { role: 'user', content: message }],
       maxOutputTokens: 500,
