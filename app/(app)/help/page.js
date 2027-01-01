@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { faqs, answer } from '@/lib/faq';
+import Icon from '@/lib/icons';
 
 export default function Help() {
   const [chat, setChat] = useState([]);
@@ -26,9 +27,20 @@ export default function Help() {
     setBusy(false);
   }
 
-  return <><h1>Help</h1>
-    <p style={{ color: 'var(--mu)' }}>Ask the AI assistant anything about using Karobar Ledger, or tap a suggested question.</p>
-    <p>{faqs.map(([t]) => <button key={t} onClick={() => ask(t, true)}>{t}</button>)}</p>
-    <div className="chat" aria-live="polite">{chat.map((m, i) => <p key={i} className={(m.me ? 'me' : '') + (m.pending ? ' pending' : '')}>{m.t}</p>)}</div>
-    <form className="card row" onSubmit={e => { e.preventDefault(); const q = e.currentTarget.q.value; e.currentTarget.reset(); ask(q); }}><label>Your question<input name="q" required maxLength={1000} /></label><button disabled={busy}>{busy ? 'Thinking...' : 'Send'}</button></form></>;
+  return <>
+    <div className="card help-hero">
+      <span className="ai-orb"><Icon name="sparkles" size={25} /></span>
+      <div><span className="eyebrow light">AI assistant</span><h1>Kaise madad kar sakte hain?</h1><p>Karobar Ledger use karne ke baare mein kuch bhi poochein — Urdu, Roman Urdu ya English mein.</p></div>
+    </div>
+    <div className="chips">{faqs.map(([t]) => <button key={t} type="button" className="chip" onClick={() => ask(t, true)}>{t}</button>)}</div>
+    <div className="chat" aria-live="polite">
+      {chat.length === 0
+        ? <div className="chat-empty"><span className="ai-orb small"><Icon name="sparkles" size={20} /></span><h3>Ask me anything</h3><p>Neeche sawal likhein ya upar se koi suggested question chunein.</p></div>
+        : chat.map((m, i) => <p key={i} className={(m.me ? 'me ' : '') + (m.pending ? 'pending' : '')}>{m.t}</p>)}
+    </div>
+    <form className="card ask-form" onSubmit={e => { e.preventDefault(); const q = e.currentTarget.q.value; e.currentTarget.reset(); ask(q); }}>
+      <label>Your question<input name="q" required maxLength={1000} placeholder="e.g. Udhaar wali bill kaise banau?" /></label>
+      <button disabled={busy}>{busy ? <><span className="spinner spinner-light" />Thinking...</> : <><Icon name="send" size={17} />Send</>}</button>
+    </form>
+  </>;
 }

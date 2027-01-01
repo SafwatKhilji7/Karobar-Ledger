@@ -12,7 +12,7 @@ Help the user understand and use the app. The app has these pages:
 - Customers: add/edit customers (name, shop, phone, area).
 - Help: suggested questions and this AI assistant.
 - Staff: Owner only; add staff, approve pending registrations, make staff active or inactive.
-Rules: be brief, practical and friendly. Match the user's language (English, Urdu or Roman Urdu). Never invent features or promise changes to data. This assistant cannot change data, prices or accounts; for data changes explain which page the user should open. If you do not know, say so and suggest asking the Owner.`;
+Rules: be brief, practical and friendly. Match the user's language (English, Urdu or Roman Urdu). Reply in plain text only: do not use markdown symbols like **, #, or tables; keep steps as short numbered lines. Never invent features or promise changes to data. This assistant cannot change data, prices or accounts; for data changes explain which page the user should open. If you do not know, say so and suggest asking the Owner.`;
 
 export async function POST(req) {
   const user = await getUser();
