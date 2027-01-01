@@ -5,10 +5,10 @@ for (const [c, key] of [['users', 'email'], ['products', 'sku'], ['invoices', 'r
   await db.collection(c).createIndex({ [key]: 1 }, { unique: true, partialFilterExpression: { [key]: { $exists: true } } });
 if (await db.collection('users').countDocuments()) console.log('Data already exists. Indexes checked.');
 else {
-  const { OWNER_PASSWORD = 'owner12345', STAFF_PASSWORD = 'staff12345' } = process.env;
+  const { OWNER_PASSWORD = 'owner12345', STAFF_PASSWORD = 'staff12345', OWNER_EMAIL = 'owner@test.com', STAFF_EMAIL = 'staff@test.com' } = process.env;
   await db.collection('users').insertMany([
-    { name: 'Ali', email: 'owner@test.com', password: hash(OWNER_PASSWORD), role: 'Owner' },
-    { name: 'Sara', email: 'staff@test.com', password: hash(STAFF_PASSWORD), role: 'Staff' }]);
+    { name: 'Ali', email: OWNER_EMAIL, password: hash(OWNER_PASSWORD), role: 'Owner' },
+    { name: 'Sara', email: STAFF_EMAIL, password: hash(STAFF_PASSWORD), role: 'Staff' }]);
   // Charging cable starts at 0 so the demo can receive 20
   await db.collection('products').insertMany([
     { name: 'Charging cable', sku: 'CB-01', category: 'Cables', price: 50000, stock: 0, limit: 5 },
