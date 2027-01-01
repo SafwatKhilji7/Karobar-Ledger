@@ -14,7 +14,7 @@ input[type=checkbox]{width:20px;height:20px}:focus-visible{outline:3px solid var
 button{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}button:hover{filter:brightness(1.12)}button:disabled{opacity:.6}
 table{width:100%;border-collapse:collapse}th{color:var(--mu);font-size:12px;text-transform:uppercase}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--ln)}
 .badge{padding:3px 11px;border-radius:20px;font-size:12px;font-weight:700;background:#e4e8ff;color:#27358f}.badge.paid{background:#d9f2e3;color:#14603a}.badge.overdue{background:#fde0dd;color:#97251c}
-.chat p{width:fit-content;max-width:85%;padding:10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--ln)}.chat p.me{margin-left:auto;background:var(--brand);color:#fff}
+.chat p{width:fit-content;max-width:85%;padding:10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--ln)}.chat p.me{margin-left:auto;background:var(--brand);color:#fff}.chat p.pending{opacity:.6}
 .msg{color:var(--err);font-weight:600}.msg:empty{display:none}
 .login{max-width:400px;margin:9vh auto;padding:18px}.login h1{text-align:center}.login label{margin-bottom:12px}.login button{width:100%}
 @media(max-width:600px){table,tbody,tr,td{display:block}tr:first-child{display:none}td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px}td::before{content:attr(data-l);color:var(--mu)}td[colspan]::before{content:none}tr{border-bottom:1px solid var(--ln);padding:8px 0}}

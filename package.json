@@ -1,3 +1,1 @@
-{"name":"karobar-ledger","private":true,"type":"module",
-"scripts":{"dev":"next dev","test":"node --test tests/faq.test.mjs","build":"next build","start":"next start","seed":"node --env-file=.env.local scripts/seed.mjs"},
-"dependencies":{"mongodb":"^6.10.0","next":"^15.5.0","react":"^19.0.0","react-dom":"^19.0.0"}}
+{"name":"karobar-ledger","private":true,"type":"module","scripts":{"dev":"next dev","test":"node --test tests/faq.test.mjs","build":"next build","start":"next start","seed":"node --env-file=.env.local scripts/seed.mjs"},"dependencies":{"ai":"^7.1.23","mongodb":"^6.10.0","next":"^15.5.0","react":"^19.0.0","react-dom":"^19.0.0"}}
